@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C Programming Assignments</title>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{
     --sun:#e9eee6;
@@ -141,6 +142,17 @@ nav{
 #strip button[aria-current=true]{
     border-color:var(--red);
     }
+/* code and output boxes: same height, scroll inside */
+.split{align-items:stretch}
+.split section{display:flex;flex-direction:column}
+.split pre{flex:1;height:420px;overflow:auto;tab-size:4}
+.head{min-height:52px}
+.head button{flex-shrink:0}
+#code{background:#fbfcfa}
+#result{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){.split pre{flex:none;height:360px}#result{height:auto}}
+footer{display:flex;gap:12px}
+footer a{display:grid;place-items:center;width:44px;height:44px;margin:0;border:1px solid #b9c6b5;border-radius:50%;background:var(--white);font-size:1.4rem}
 </style>
 </head>
 <body>
@@ -152,7 +164,7 @@ nav{
 <section><div class="head">Sample output</div><pre id="result"></pre></section>
 </div>
 </main>
-<footer><a href="https://github.com/payaljain1211" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/payal-jain-402a7b425" target="_blank" rel="noopener">LinkedIn</a></footer>
+<footer><a href="https://github.com/payaljain1211" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a><a href="https://in.linkedin.com/in/payal-jain-402a7b425" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></footer>
 <nav aria-label="Programs"><button id="prev">Previous</button><div id="strip"></div><button id="next">Next</button></nav>
 <script>
         let filenames = [
