@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Programming Assignments</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+    --sun:#e9eee6;
+    --ink:#3f4a40;
+    --white:#fffdfb;
+    --red:#a85a6a;
+}
+*{
+    box-sizing:border-box;
+    margin:0;
+}
+body{
+    background:var(--sun);
+    color:var(--ink);
+    font:16px/1.5 "Quicksand",system-ui,sans-serif;
+    padding:20px 20px 130px;
+}
+header{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    flex-wrap:wrap;
+    border-bottom:3px solid var(--ink);
+    padding-bottom:12px;
+}
+h1{
+    font-size:1.3rem;
+}
+.stage{
+    display:flex;
+    align-items:baseline;
+    gap:24px;
+    flex-wrap:wrap;
+    padding:32px 0;
+}
+#num{
+    font-size:clamp(5rem,16vw,11rem);
+    line-height:.8;
+    font-weight:800;
+    color:var(--red);
+}
+#title{
+    flex:1;
+    min-width:240px;
+    font-size:clamp(1.6rem,4vw,3rem);
+    line-height:1.1;
+}
+.split{
+    display:grid;
+    grid-template-columns:3fr 2fr;
+    gap:20px;
+    align-items:start;
+}
+.split section{
+    min-width:0;
+    border:3px solid var(--ink);
+    background:var(--white);
+}
+.head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    padding:8px 14px;
+    border-bottom:3px solid var(--ink);
+    overflow-wrap:anywhere;
+}
+pre{
+    padding:18px;
+    overflow:auto;
+    font:14px/1.7 "Fira Code",monospace;
+    min-height:220px;
+}
+button{
+    font:inherit;
+    font-weight:600;
+    cursor:pointer;
+    border:2px solid var(--ink);
+    background:var(--white);
+    color:var(--ink);
+    padding:6px 14px;
+}
+button:disabled{
+    opacity:.35;
+    cursor:default;
+}
+:focus-visible{
+    outline:3px solid var(--red);
+    outline-offset:2px;
+}
+nav{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    background:var(--ink);
+    padding:14px;
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+#strip{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    flex:1;
+    padding:4px;
+}
+#strip button{min-width:48px;height:48px}
+#strip button[aria-current=true]{background:var(--red);color:var(--white);border-color:var(--white)}
+footer{margin-top:24px}footer a{color:var(--ink);margin-right:16px}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+header{
+    border-bottom:1px solid #b9c6b5;
+}
+.split section{
+    border:1px solid #cdd8c9;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 12px 30px #3f4a4014;
+}
+.head{
+    border-bottom:1px solid #dfe6dc;
+    background:#f6e4e6;
+}
+button{
+    border:1px solid #b9c6b5;
+    border-radius:30px;
+}
+nav{
+    background:#cfdbca;
+}
+#strip button{border-radius:50%}
+#strip button[aria-current=true]{
+    border-color:var(--red);
+    }
+</style>
+</head>
+<body>
+<header><h1>C Programming Assignments</h1><p>Payal Jain, BCA First Semester, Dezyne École College</p></header>
+<main>
+<div class="stage"><div id="num"></div><h2 id="title"></h2></div>
+<div class="split">
+<section><div class="head"><span id="file"></span><button id="copy">Copy code</button></div><pre id="code"></pre></section>
+<section><div class="head">Sample output</div><pre id="result"></pre></section>
+</div>
+</main>
+<footer><a href="https://github.com/payaljain1211" target="_blank" rel="noopener">GitHub</a><a href="" target="_blank" rel="noopener">LinkedIn</a></footer>
+<nav aria-label="Programs"><button id="prev">Previous</button><div id="strip"></div><button id="next">Next</button></nav>
+<script>
+        let filenames = [
+            "Cprogramming/Cprogramming/programs/Assignment 1(Q.17)/assignment 1(Q.17).c",
+            "programs/Assignment 2 (Q.19)/assignment 2 (Q.19).c",
+            "programs/Assignment 3 (Q.22)/Question22.c",
+            "programs/Assignment 4(Q.27)/Assignment 4 (Q.27).c",
+            "programs/Assignment 5(Q.28)/Assignment 5(Q.28).c",
+            "programs/Assignment 6 (Q.29)/Assignment6.c",
+            "programs/Assignment 7 (Q.32)/Assignment 7 (Q .32).c",
+            "programs/Assignment 8 (Q.34)/Assignment 8 (Q.34).c",
+            "programs/Assignment 9(Q.35)/assignmnet 9.c",
+            "programs/Assignmnet 10(Q.37)/Untitled1.c",
+            "programs/Assignment 11(Q.38)/aasignmnet 11.c",
+            "programs/Assignmnet 12(Q.41)/sorting.c",
+            "programs/Assignment 13Q.42)/Assignment 13(Q.42).c",
+            "programs/Assinment 14(Q.43)/assignment (Q.43).c",
+            "programs/Assignment15(Q.51)/Untitled1.c",
+            "programs/Assignmnet 16(Q.47)/Untitled1.c",
+            "programs/Assignmnet 17(Q.48)/Untitled1.c",
+            "programs/Assignment 18(Q.54)/Untitled1.c",
+            "programs/Assignment 19 (Q.61)/Untitled1.c",
+            "programs/Assignmnet 20(Q.62)/Untitled1.c"
+        ];
+
+        let quesNames = [
+            "Write a program to print Hello World",
+            "Write a program to add two numbers",
+            "Write a program to subtract two numbers",
+            "Write a program to multiply two numbers",
+            "Write a program to divide two numbers",
+            "Write a program to find the largest of three numbers",
+            "Write a program to find the smallest of three numbers",
+            "Write a program to check if a number is even or odd",
+            "Write a program to check if a number is prime or not",
+            "Write a program to find the factorial of a number",
+            "Write a program to print Hello World",
+            "Write a program to add two numbers",
+            "Write a program to subtract two numbers",
+            "Write a program to multiply two numbers",
+            "Write a program to divide two numbers",
+            "Write a program to find the largest of three numbers",
+            "Write a program to find the smallest of three numbers",
+            "Write a program to check if a number is even or odd",
+            "Write a program to check if a number is prime or not",
+            "Write a program to find the factorial of a number"
+        ];
+
+        // Sample Output Preview
+        let sampleOutputs = [
+            "Hello World!",
+            "Enter two numbers: 10 20\nSum = 30",
+            "Enter two numbers: 20 10\nDifference = 10",
+            "Enter two numbers: 5 4\nProduct = 20",
+            "Enter two numbers: 20 5\nDivision = 4",
+            "Enter three numbers: 10 20 30\nLargest number = 30",
+            "Enter three numbers: 10 20 30\nSmallest number = 10",
+            "Enter a number: 8\n8 is Even",
+            "Enter a number: 7\n7 is a Prime Number",
+            "Enter a number: 5\nFactorial = 120",
+            "Hello World!",
+            "Enter two numbers: 15 25\nSum = 40",
+            "Enter two numbers: 30 10\nDifference = 20",
+            "Enter two numbers: 6 5\nProduct = 30",
+            "Enter two numbers: 50 10\nDivision = 5",
+            "Enter three numbers: 12 25 18\nLargest number = 25",
+            "Enter three numbers: 12 25 18\nSmallest number = 12",
+            "Enter a number: 9\n9 is Odd",
+            "Enter a number: 11\n11 is a Prime Number",
+            "Enter a number: 4\nFactorial = 24"
+        ];
+
+const $ = id => document.getElementById(id);
+let current = 0;
+
+quesNames.forEach((q, i) => {
+    const button = document.createElement("button");
+    button.textContent = i + 1;
+    button.title = q;
+    button.onclick = () => openProgram(i);
+    $("strip").appendChild(button);
+});
+
+async function openProgram(i) {
+    current = i;
+    $("num").textContent = i + 1;
+    $("title").textContent = quesNames[i];
+    [...$("strip").children].forEach((b, n) => b.setAttribute("aria-current", n === i));
+    $("strip").children[i].scrollIntoView({block: "nearest", inline: "nearest"});
+    $("file").textContent = filenames[i].split("/").pop();
+    $("result").textContent = sampleOutputs[i];
+    $("code").textContent = "Loading program...";
+    $("copy").disabled = true;
+    $("prev").disabled = i === 0;
+    $("next").disabled = i === filenames.length - 1;
+    try {
+        const response = await fetch(filenames[i]);
+        if (!response.ok) throw new Error();
+        const text = await response.text();
+        if (current !== i) return;
+        $("code").textContent = text;
+        $("copy").disabled = false;
+    } catch {
+        if (current === i) $("code").textContent = "Could not load " + filenames[i] + ". Check the file path, and open the site through GitHub Pages or a local server.";
+    }
+}
+
+$("prev").onclick = () => openProgram(current - 1);
+$("next").onclick = () => openProgram(current + 1);
+$("copy").onclick = () => navigator.clipboard.writeText($("code").textContent).then(() => {
+    $("copy").textContent = "Copied";
+    setTimeout(() => $("copy").textContent = "Copy code", 1500);
+});
+openProgram(0);
+</script>
+</body>
+</html>
